@@ -39,6 +39,13 @@ CREATE TABLE escala (
         REFERENCES voluntario(id_voluntario)
 );
 
+CREATE TABLE doador (
+    id_doador INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20),
+    email VARCHAR(100),
+    data_cadastro DATE NOT NULL
+);
 
 CREATE TABLE doacao (
     id_doacao INT AUTO_INCREMENT PRIMARY KEY,
@@ -46,7 +53,11 @@ CREATE TABLE doacao (
     quantidade INT NOT NULL,
     data_entrada DATE NOT NULL,
     prioridade ENUM('baixa', 'media', 'alta') DEFAULT 'media',
-    validade DATE
+    validade DATE,
+    id_doador INT NOT NULL,
+    observacao VARCHAR(255),
+    FOREIGN KEY (id_doador)
+        REFERENCES doador(id_doador)
 );
 
 CREATE TABLE estoque (
@@ -54,6 +65,17 @@ CREATE TABLE estoque (
     id_doacao INT,
     saldo_atual INT NOT NULL,
     data_saida DATE,
+    FOREIGN KEY (id_doacao)
+        REFERENCES doacao(id_doacao)
+);
+
+CREATE TABLE item_doacao (
+    id_item_doacao INT AUTO_INCREMENT PRIMARY KEY,
+    id_doacao INT NOT NULL,
+    categoria VARCHAR(50) NOT NULL,
+    quantidade INT NOT NULL,
+    prioridade ENUM('baixa', 'media', 'alta') DEFAULT 'media',
+    validade DATE,
     FOREIGN KEY (id_doacao)
         REFERENCES doacao(id_doacao)
 );

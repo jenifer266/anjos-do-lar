@@ -1,0 +1,262 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f6fc;
+  color: #35234d;
+  padding: 30px;
+}
+
+h1 {
+  color: #6336a5;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: #6336a5;
+  margin-bottom: 18px;
+}
+
+/* TELA DE DOADORES */
+
+.layout-doadores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.cartao {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #00000010;
+  border: 1px solid #e9def7;
+  list-style: none;
+}
+
+label {
+  display: block;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #d8c7ed;
+  border-radius: 8px;
+  outline-color: #8654c7;
+  background: white;
+  color: #35234d;
+}
+
+.acoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: #7042ad;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #512c85;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+button.secundario {
+  background: #e9def7;
+  color: #512c85;
+}
+
+button.perigo {
+  background: #bd4770;
+}
+
+.lista {
+  display: grid;
+  gap: 15px;
+}
+
+.detalhe {
+  display: block;
+  color: #756582;
+  margin-top: 8px;
+}
+
+.mensagem {
+  margin-top: 15px;
+  color: #6336a5;
+}
+
+/* PÁGINA INICIAL */
+
+.pagina-inicial {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.cabecalho {
+  background: #7042ad;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+.logo {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+  padding: 8px;
+  margin-bottom: 15px;
+}
+
+.cabecalho h1 {
+  color: white;
+  margin-bottom: 10px;
+}
+
+.cabecalho p {
+  color: #f0e8fa;
+}
+
+.boas-vindas,
+.status {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+.status {
+  border-left: 5px solid #7042ad;
+}
+
+/* TELA DE DOAÇÕES */
+
+.pagina-doacoes {
+  max-width: 850px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 3px 15px #00000012;
+  border: 1px solid #e9def7;
+}
+
+.pagina-doacoes h1 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.pagina-doacoes > p {
+  text-align: center;
+  color: #756582;
+  margin-bottom: 25px;
+}
+
+#form-doacao {
+  background: #f8f6fc;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e9def7;
+}
+
+#form-doacao button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  font-weight: bold;
+}
+
+#mensagem-doacao {
+  margin: 15px 0;
+  text-align: center;
+  color: #6336a5;
+  font-weight: bold;
+}
+
+.pagina-doacoes h2 {
+  margin-top: 25px;
+}
+
+#lista-doacoes {
+  display: grid;
+  gap: 15px;
+}
+
+#lista-doacoes > div {
+  background: #f8f6fc;
+  border: 1px solid #e9def7;
+  border-left: 5px solid #7042ad;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+#lista-doacoes strong {
+  color: #6336a5;
+  font-size: 18px;
+}
+
+#lista-doacoes p {
+  margin-top: 8px;
+  color: #756582;
+}
+
+#lista-doacoes hr {
+  display: none;
+}
+
+#voltar-inicio {
+  margin-top: 25px;
+  width: 100%;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+  body {
+    padding: 15px;
+  }
+
+  .layout-doadores {
+    grid-template-columns: 1fr;
+  }
+
+  .pagina-doacoes {
+    padding: 18px;
+  }
+
+  #form-doacao {
+    padding: 15px;
+  }
+
+  .cabecalho {
+    padding: 25px 15px;
+  }
+}
